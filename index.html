@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ballisos - Medieval Fantasy Game Studio</title>
+    <meta name="description" content="Ballisos is a volunteer game development studio crafting immersive medieval fantasy worlds. Join our passionate team creating the next generation of fantasy games.">
+    <meta name="keywords" content="medieval fantasy games, game development studio, volunteer studio, open world adventure, fire creature, medieval magic, game development">
+    <meta name="author" content="Ballisos Studio">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="English">
+    <meta property="og:title" content="Ballisos - Medieval Fantasy Game Studio">
+    <meta property="og:description" content="Crafting immersive worlds where fire meets fantasy. A volunteer studio of passionate game developers.">
+    <meta property="og:image" content="https://ballisos.com/images/banner.jpg">
+    <meta property="og:url" content="https://ballisos.com">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ballisos - Medieval Fantasy Game Studio">
+    <meta name="twitter:description" content="Crafting immersive worlds where fire meets fantasy. A volunteer studio of passionate game developers.">
+    <meta name="twitter:image" content="https://ballisos.com/images/banner.jpg">
+    <link rel="canonical" href="https://ballisos.com">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/logo.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/logo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/logo.png">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=MedievalSharp&family=Raleway:wght@300;400;500;600;700&family=OpenDyslexic:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Google Analytics - Uncomment and replace GA_MEASUREMENT_ID with your actual ID -->
+    <!--
+    <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'GA_MEASUREMENT_ID');
+    </script>
+    -->
+</head>
+<body>
+    <!-- Theme Toggle & Settings -->
+    <div class="settings-bar">
+        <button class="settings-toggle" id="settingsToggle" title="Settings">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" stroke="currentColor" stroke-width="2"/>
+                <path d="M10 3v1m0 12v1m7-7h-1M4 10H3m13.364-5.636l-.707.707M5.343 14.657l-.707.707m11.314 0l-.707-.707M5.343 5.343l-.707-.707" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+        </button>
+        <div class="settings-menu" id="settingsMenu">
+            <div class="language-selector">
+                <span class="language-icon">🌐</span>
+                <select id="languageSelect" class="language-select">
+                    <option value="en">English</option>
+                    <option value="fr">Français</option>
+                    <option value="es">Español</option>
+                    <option value="de">Deutsch</option>
+                    <option value="it">Italiano</option>
+                    <option value="pt">Português</option>
+                </select>
+            </div>
+            <button class="theme-toggle" id="themeToggle" title="Toggle Light/Dark Mode">
+                <span class="theme-icon">🌙</span>
+                <span data-translate="settings.darkMode">Dark Mode</span>
+            </button>
+            <button class="dyslexic-toggle" id="dyslexicToggle" title="Toggle Dyslexic Mode">
+                <span class="dyslexic-icon">📖</span>
+                <span data-translate="settings.dyslexicMode">Dyslexic Mode</span>
+            </button>
+            <button class="admin-toggle" id="adminToggle" title="Admin Login">
+                <span class="admin-icon">🔐</span>
+                <span data-translate="settings.admin">Admin</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div class="modal" id="adminModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeAdminModal">&times;</span>
+            <h2>Admin Login</h2>
+            <form id="adminLoginForm">
+                <input type="password" id="adminPassword" placeholder="Enter password" required>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel" style="display: none;">
+        <div class="admin-header">
+            <h3>Admin Panel</h3>
+            <button class="admin-close" id="closeAdminPanel">&times;</button>
+        </div>
+            <div class="admin-tabs">
+                <button class="admin-tab active" data-tab="projects">Projects</button>
+                <button class="admin-tab" data-tab="gameImage">Game Image</button>
+                <button class="admin-tab" data-tab="text">Text Content</button>
+                <button class="admin-tab" data-tab="thanks">Special Thanks</button>
+            </div>
+        <div class="admin-content">
+            <div class="admin-tab-content active" id="projectsTab">
+                <h4>Edit Projects</h4>
+                <div id="projectsEditor"></div>
+                <button class="admin-add-btn" onclick="addNewProject()">+ Add Project</button>
+            </div>
+            <div class="admin-tab-content" id="gameImageTab">
+                <h4>Edit Main Game Image</h4>
+                <p style="color: var(--text-gray); margin-bottom: 1rem; font-size: 0.9rem;">This image appears in the "Ballisos" game section.</p>
+                <div class="admin-editor-item">
+                    <label style="display: block; color: var(--text-light); margin-bottom: 0.5rem;">Game Image URL</label>
+                    <input type="text" id="mainGameImageInput" placeholder="Enter image URL (e.g., https://example.com/image.jpg)" style="width: 100%; padding: 0.75rem; margin-bottom: 1rem; background: var(--darker-bg); border: 1px solid var(--border-color); border-radius: 5px; color: var(--text-light); font-family: 'Raleway', sans-serif;">
+                    <div id="gameImagePreview" style="width: 100%; max-height: 200px; margin-bottom: 1rem; border-radius: 10px; overflow: hidden; border: 1px solid var(--border-color); display: none;">
+                        <img id="gameImagePreviewImg" src="" alt="Preview" style="width: 100%; height: auto; display: block;">
+                    </div>
+                    <button onclick="updateGameImage()" style="width: 100%; padding: 0.75rem; background: var(--accent-fire); color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: 600;">Update Game Image</button>
+                </div>
+            </div>
+            <div class="admin-tab-content" id="textTab">
+                <h4>Edit Text Content</h4>
+                <div id="textEditor"></div>
+            </div>
+            <div class="admin-tab-content" id="thanksTab">
+                <h4>Edit Special Thanks</h4>
+                <div id="thanksEditor"></div>
+                <button class="admin-add-btn" onclick="addNewThanks()">+ Add Member</button>
+            </div>
+        </div>
+        <div class="admin-footer">
+            <button class="admin-save-btn" onclick="saveAdminChanges()">Save Changes</button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="images/logo.png" alt="Ballisos Logo" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <h1 style="display: none;">Ballisos</h1>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link" data-translate="nav.home">Home</a></li>
+                <li><a href="#about" class="nav-link" data-translate="nav.about">About</a></li>
+                <li><a href="#team" class="nav-link" data-translate="nav.team">Team</a></li>
+                <li><a href="#game" class="nav-link" data-translate="nav.game">Our Game</a></li>
+                <li><a href="#projects" class="nav-link" data-translate="nav.projects">Projects</a></li>
+                <li><a href="#shop" class="nav-link" data-translate="nav.shop">Shop</a></li>
+                <li><a href="#contact" class="nav-link" data-translate="nav.contact">Contact</a></li>
+                <li><a href="#join" class="nav-link" data-translate="nav.join">Join Us</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <img src="images/banner.jpg" alt="Ballisos Banner" class="hero-banner" onerror="this.style.display='none';">
+            <div class="particles" id="particles"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="title-line" data-translate="hero.welcome">Welcome to</span>
+                <span class="title-main">Ballisos</span>
+            </h1>
+            <p class="hero-subtitle" data-translate="hero.subtitle">A Medieval Fantasy Game Studio</p>
+            <p class="hero-description" data-translate="hero.description">Crafting immersive worlds where fire meets fantasy</p>
+            <div class="hero-buttons">
+                <button class="cta-button" onclick="scrollToSection('game')">
+                    <span data-translate="hero.discover">Discover Our World</span>
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 3V17M10 17L17 10M10 17L3 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <button class="cta-button secondary" onclick="scrollToSection('join')">
+                    <span data-translate="hero.joinTeam">Join Our Team</span>
+                </button>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title editable-text" data-key="about-title" data-translate="about.title">Our Story</h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p class="lead editable-text" data-key="about-lead" data-translate="about.lead">Born from passion, forged by dedication</p>
+                    <p class="editable-text" data-key="about-p1" data-translate="about.p1">
+                        Five years ago, when we were just children, <strong>Tyran34</strong> and <strong>Ghanbushendaï</strong> 
+                        founded Ballisos with a dream to create immersive medieval and fantasy worlds. What started as a 
+                        small passion project has grown into a thriving volunteer studio of 15 talented individuals.
+                    </p>
+                    <p class="editable-text" data-key="about-p2" data-translate="about.p2">
+                        A year after our founding, <strong>Ønyx</strong> joined our ranks, bringing fresh energy and 
+                        expertise that accelerated our growth. Together, we've built a community of creators who share 
+                        a love for medieval fantasy and game development.
+                    </p>
+                    <p class="highlight editable-text" data-key="about-highlight" data-translate="about.highlight">
+                        As a volunteer studio, every line of code, every pixel, and every story is crafted with passion 
+                        and dedication. We believe that great games come from the heart, not just the budget.
+                    </p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-card">
+                        <div class="stat-number" data-target="5">0</div>
+                        <div class="stat-label" data-translate="about.years">Years of Passion</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" data-target="15">0</div>
+                        <div class="stat-label" data-translate="about.members">Team Members</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" data-target="1">0</div>
+                        <div class="stat-label" data-translate="about.mainProject">Main Project</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="team">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-translate="team.title">The Founders</h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <img src="images/tyran34.jpg" alt="Tyran34" class="avatar-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="avatar-placeholder" style="display: none;">T</div>
+                    </div>
+                    <h3 class="team-name">Tyran34</h3>
+                    <p class="team-role">Co-Founder</p>
+                    <p class="team-bio">One of the original visionaries who started this journey five years ago.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <img src="images/ghan.jpg" alt="Ghanbushendaï" class="avatar-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="avatar-placeholder" style="display: none;">G</div>
+                    </div>
+                    <h3 class="team-name">Ghanbushendaï</h3>
+                    <p class="team-role">Co-Founder</p>
+                    <p class="team-bio">Co-created Ballisos with a passion for medieval fantasy worlds.</p>
+                </div>
+                <div class="team-card featured">
+                    <div class="team-avatar">
+                        <img src="images/onyx.jpg" alt="Ønyx" class="avatar-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="avatar-placeholder" style="display: none;">Ø</div>
+                    </div>
+                    <h3 class="team-name">Ønyx</h3>
+                    <p class="team-role">Growth Catalyst</p>
+                    <p class="team-bio">Joined a year after founding and accelerated the project's growth.</p>
+                </div>
+            </div>
+            <div class="team-footer">
+                <p data-translate="team.footer">And 12 more talented volunteers making magic happen</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Game Section -->
+    <section id="game" class="game">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Ballisos</h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="game-content">
+                <div class="game-image">
+                    <div class="game-placeholder" id="mainGameImage">
+                        <img id="gameImage" src="" alt="Ballisos Game" style="display: none; width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+                        <div class="fire-effect"></div>
+                        <div class="game-logo">Ballisos</div>
+                    </div>
+                </div>
+                <div class="game-info">
+                    <h3 class="game-tagline">A World of Fire and Fantasy</h3>
+                    <p class="game-description">
+                        Step into <strong>Ballisos</strong>, an expansive open-world adventure set in a medieval realm 
+                        where magic flows through every stone and tree. You are a creature of fire, born from the 
+                        ancient flames that once shaped this world.
+                    </p>
+                    <div class="game-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">🗺️</div>
+                            <div class="feature-text">
+                                <h4>Open World</h4>
+                                <p>Explore vast medieval landscapes filled with secrets and wonders</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🔥</div>
+                            <div class="feature-text">
+                                <h4>Fire Creature</h4>
+                                <p>Play as a being of pure flame, discovering your place in this magical world</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">⚔️</div>
+                            <div class="feature-text">
+                                <h4>Medieval Magic</h4>
+                                <p>Immerse yourself in a world where medieval life meets powerful magic</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🔍</div>
+                            <div class="feature-text">
+                                <h4>Discovery</h4>
+                                <p>Uncover the mysteries of Ballisos as you journey through its realms</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-translate="projects.title">Our Projects</h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="projects-content" id="projectsContainer">
+                <!-- Projects will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Section -->
+    <section id="shop" class="shop">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-translate="shop.title">Shop & Newsletter</h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="shop-content">
+                <div class="shop-info">
+                    <h3>Pre-Order & Stay Updated</h3>
+                    <p>Be among the first to experience Ballisos! Pre-order now and get exclusive updates, early access, and special rewards.</p>
+                    <div class="shop-features">
+                        <div class="shop-feature">
+                            <span class="feature-icon">🎮</span>
+                            <span>Early Access</span>
+                        </div>
+                        <div class="shop-feature">
+                            <span class="feature-icon">🎁</span>
+                            <span>Exclusive Rewards</span>
+                        </div>
+                        <div class="shop-feature">
+                            <span class="feature-icon">📧</span>
+                            <span>Newsletter Updates</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="newsletter-form-container">
+                    <form class="newsletter-form" id="newsletterForm">
+                        <h4>Join Our Newsletter</h4>
+                        <p>Get the latest updates about Ballisos and our projects</p>
+                        <input type="email" id="newsletterEmail" placeholder="Your email address" required>
+                        <input type="text" id="newsletterName" placeholder="Your name (optional)">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="newsletterPreorder" value="preorder">
+                            <span>I'm interested in pre-ordering</span>
+                        </label>
+                        <button type="submit" class="newsletter-submit">Subscribe</button>
+                        <p class="form-message" id="newsletterMessage"></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-translate="contact.title">Contact Us</h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <p>Have a question, suggestion, or just want to say hello? We'd love to hear from you!</p>
+                    <div class="contact-methods">
+                        <a href="mailto:Ballisos.contact@gmail.com" class="contact-method">
+                            <span class="contact-icon">📧</span>
+                            <div>
+                                <strong>Email</strong>
+                                <p>Ballisos.contact@gmail.com</p>
+                            </div>
+                        </a>
+                        <a href="https://discord.gg/FYbYK4nK7p" target="_blank" class="contact-method">
+                            <span class="contact-icon">💬</span>
+                            <div>
+                                <strong>Discord</strong>
+                                <p>Join our community</p>
+                            </div>
+                        </a>
+                        <a href="https://www.instagram.com/ballisos_official/?utm_source=ig_web_button_share_sheet" target="_blank" class="contact-method">
+                            <span class="contact-icon">📷</span>
+                            <div>
+                                <strong>Instagram</strong>
+                                <p>@ballisos_official</p>
+                            </div>
+                        </a>
+                        <a href="https://youtube.com/@ballisos_officiel?si=NVIYOlbzu4gRoS9t" target="_blank" class="contact-method">
+                            <span class="contact-icon">▶️</span>
+                            <div>
+                                <strong>YouTube</strong>
+                                <p>@ballisos_officiel</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <h3>Send us a Message</h3>
+                    <div class="form-group">
+                        <label for="contactName">Name</label>
+                        <input type="text" id="contactName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactEmail">Email</label>
+                        <input type="email" id="contactEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactSubject">Subject</label>
+                        <input type="text" id="contactSubject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactMessage">Message</label>
+                        <textarea id="contactMessage" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="contact-submit">Send Message</button>
+                    <p class="form-message" id="contactMessage"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Us / Candidate Section -->
+    <section id="join" class="join">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-translate="join.title">Join Our Team</h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="join-content">
+                <div class="join-info">
+                    <h3>Become a Part of Ballisos</h3>
+                    <p>We're always looking for passionate individuals who share our love for medieval fantasy and game development. As a volunteer studio, we value dedication, creativity, and teamwork.</p>
+                    <div class="join-benefits">
+                        <h4>What We Offer:</h4>
+                        <ul>
+                            <li>Work on exciting medieval fantasy projects</li>
+                            <li>Collaborate with a passionate team</li>
+                            <li>Gain experience in game development</li>
+                            <li>Be part of a growing community</li>
+                            <li>Flexible volunteer schedule</li>
+                        </ul>
+                    </div>
+                </div>
+                <form class="join-form" id="joinForm">
+                    <h3>Application Form</h3>
+                    <div class="form-group">
+                        <label for="joinName">Full Name *</label>
+                        <input type="text" id="joinName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="joinEmail">Email *</label>
+                        <input type="email" id="joinEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="joinDiscord">Discord Username</label>
+                        <input type="text" id="joinDiscord" placeholder="username#1234">
+                    </div>
+                    <div class="form-group">
+                        <label for="joinRole">Role You're Interested In *</label>
+                        <select id="joinRole" required>
+                            <option value="">Select a role...</option>
+                            <option value="programmer">Programmer</option>
+                            <option value="artist">Artist</option>
+                            <option value="designer">Game Designer</option>
+                            <option value="writer">Writer</option>
+                            <option value="sound">Sound Designer</option>
+                            <option value="tester">Tester</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="joinExperience">Experience & Portfolio</label>
+                        <textarea id="joinExperience" rows="4" placeholder="Tell us about your experience, skills, and share any portfolio links..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="joinMotivation">Why do you want to join Ballisos? *</label>
+                        <textarea id="joinMotivation" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="join-submit">Submit Application</button>
+                    <p class="form-message" id="joinMessage"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Thanks Section -->
+    <section id="thanks" class="thanks">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-translate="thanks.title">Special Thanks</h2>
+                <div class="title-underline"></div>
+            </div>
+            <p class="thanks-intro" data-translate="thanks.intro">We want to express our gratitude to all the amazing people who contribute to making Ballisos possible.</p>
+            <div class="thanks-grid" id="thanksContainer">
+                <!-- Special thanks members will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Ballisos</h3>
+                    <p>A volunteer game development studio crafting medieval fantasy worlds.</p>
+                    <div class="social-links">
+                        <a href="mailto:Ballisos.contact@gmail.com" class="social-link" title="Email">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                            </svg>
+                        </a>
+                        <a href="https://discord.gg/FYbYK4nK7p" target="_blank" class="social-link" title="Discord">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.007-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.instagram.com/ballisos_official/?utm_source=ig_web_button_share_sheet" target="_blank" class="social-link" title="Instagram">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                        <a href="https://youtube.com/@ballisos_officiel?si=NVIYOlbzu4gRoS9t" target="_blank" class="social-link" title="YouTube">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#team">Team</a></li>
+                        <li><a href="#game">Our Game</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#shop">Shop</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#join">Join Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Studio Info</h4>
+                    <p>Founded: 5 years ago</p>
+                    <p>Team Size: 15 volunteers</p>
+                    <p>Focus: Medieval & Fantasy Games</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Ballisos Studio. Made with passion by volunteers.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="translations.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+        // Initialize EmailJS with your public key
+        (function() {
+            emailjs.init("kFM43sua32aOi1NWs");
+            console.log('EmailJS initialized with public key');
+        })();
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

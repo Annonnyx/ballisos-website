@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Block admin areas from search engines
+Disallow: /admin
+Disallow: /*admin*
+
+# Sitemap
+Sitemap: https://ballisos.com/sitemap.xml

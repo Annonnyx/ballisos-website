@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ballisos Admin Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .admin-dashboard {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .admin-header {
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--darker-bg) 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+        
+        .admin-header h1 {
+            color: var(--accent-fire);
+            margin-bottom: 1rem;
+        }
+        
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .admin-stat-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+        
+        .admin-stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--accent-fire);
+        }
+        
+        .admin-stat-label {
+            color: var(--text-gray);
+            margin-top: 0.5rem;
+        }
+        
+        .admin-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+        
+        .admin-tab {
+            background: transparent;
+            border: 2px solid var(--border-color);
+            color: var(--text-light);
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .admin-tab:hover,
+        .admin-tab.active {
+            background: var(--accent-fire);
+            border-color: var(--accent-fire);
+            color: white;
+        }
+        
+        .admin-content {
+            background: var(--card-bg);
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+        
+        .admin-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--darker-bg);
+        }
+        
+        .admin-search {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            background: var(--dark-bg);
+            color: var(--text-light);
+            width: 300px;
+        }
+        
+        .admin-btn {
+            background: var(--accent-fire);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .admin-btn:hover {
+            background: var(--primary-color);
+        }
+        
+        .admin-btn.secondary {
+            background: var(--border-color);
+            color: var(--text-light);
+        }
+        
+        .admin-btn.danger {
+            background: #dc3545;
+        }
+        
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .admin-table th,
+        .admin-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .admin-table th {
+            background: var(--darker-bg);
+            color: var(--accent-fire);
+            font-weight: 600;
+        }
+        
+        .admin-table tr:hover {
+            background: var(--darker-bg);
+        }
+        
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .status-new {
+            background: #ffc107;
+            color: #000;
+        }
+        
+        .status-read {
+            background: #17a2b8;
+            color: white;
+        }
+        
+        .status-replied {
+            background: #28a745;
+            color: white;
+        }
+        
+        .status-pending {
+            background: #ffc107;
+            color: #000;
+        }
+        
+        .status-accepted {
+            background: #28a745;
+            color: white;
+        }
+        
+        .status-rejected {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .admin-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .admin-actions button {
+            padding: 0.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background: var(--border-color);
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+        
+        .admin-actions button:hover {
+            background: var(--accent-fire);
+            color: white;
+        }
+        
+        .login-form {
+            max-width: 400px;
+            margin: 5rem auto;
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .login-form h2 {
+            color: var(--accent-fire);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .login-form input {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            background: var(--dark-bg);
+            color: var(--text-light);
+        }
+        
+        .login-form button {
+            width: 100%;
+            padding: 1rem;
+            background: var(--accent-fire);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .message-content {
+            max-width: 300px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .modal-content h3 {
+            color: var(--accent-fire);
+            margin-bottom: 1rem;
+        }
+        
+        .modal-content pre {
+            background: var(--darker-bg);
+            padding: 1rem;
+            border-radius: 5px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-gray);
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 3rem;
+        }
+        
+        .spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--border-color);
+            border-top-color: var(--accent-fire);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Form -->
+    <div id="loginSection" class="login-form">
+        <h2>🔐 Admin Login</h2>
+        <input type="email" id="loginEmail" placeholder="Admin Email" required>
+        <input type="password" id="loginPassword" placeholder="Password" required>
+        <button onclick="handleLogin()">Login</button>
+        <p style="text-align: center; margin-top: 1rem; color: var(--text-gray);">
+            <a href="index.html">← Back to Website</a>
+        </p>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboardSection" class="admin-dashboard hidden">
+        <div class="admin-header">
+            <h1>Ballisos Admin Dashboard</h1>
+            <p style="color: var(--text-gray);">Manage your subscribers, contacts, and applications</p>
+            <button onclick="handleLogout()" class="admin-btn secondary" style="margin-top: 1rem;">Logout</button>
+        </div>
+
+        <div class="admin-stats" id="adminStats">
+            <div class="admin-stat-card">
+                <div class="admin-stat-number" id="statNewsletter">0</div>
+                <div class="admin-stat-label">Newsletter Subscribers</div>
+            </div>
+            <div class="admin-stat-card">
+                <div class="admin-stat-number" id="statContacts">0</div>
+                <div class="admin-stat-label">Contact Messages</div>
+            </div>
+            <div class="admin-stat-card">
+                <div class="admin-stat-number" id="statApplications">0</div>
+                <div class="admin-stat-label">Join Applications</div>
+            </div>
+        </div>
+
+        <div class="admin-tabs">
+            <button class="admin-tab active" onclick="switchTab('newsletter')">Newsletter</button>
+            <button class="admin-tab" onclick="switchTab('contacts')">Contacts</button>
+            <button class="admin-tab" onclick="switchTab('applications')">Applications</button>
+        </div>
+
+        <div class="admin-content">
+            <div class="admin-toolbar">
+                <input type="text" class="admin-search" id="searchInput" placeholder="Search..." onkeyup="handleSearch()">
+                <div>
+                    <button class="admin-btn" onclick="refreshData()">🔄 Refresh</button>
+                    <button class="admin-btn secondary" onclick="exportCurrentData()">📥 Export CSV</button>
+                </div>
+            </div>
+
+            <div id="tableContainer">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading data...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    
+    <script src="firebase-database.js"></script>
+    <script src="admin-dashboard.js"></script>
+</body>
+</html>
