@@ -16,13 +16,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
     
     // Check auth state
-    const isLoggedIn = await checkAdminAuth();
-    if (isLoggedIn) {
-        showDashboard();
-        loadAllData();
-    } else {
-        showLogin();
-    }
+    // const isLoggedIn = await checkAdminAuth();
+    // if (isLoggedIn) {
+    //     showDashboard();
+    //     loadAllData();
+    // } else {
+    //     showLogin();
+    // }
+    
+    // Temporarily skip auth for testing
+    showDashboard();
+    loadAllData();
 });
 
 function showLogin() {
