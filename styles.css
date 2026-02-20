@@ -1872,3 +1872,22 @@ form {
         right: -100%;
     }
 }
+
+/* ===== Project Card Links ===== */
+.project-card-link {
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.project-card-link:hover {
+    transform: translateY(-5px);
+}
+
+.project-card-link:hover .project-card {
+    box-shadow: 0 15px 40px var(--shadow-glow);
+    border-color: var(--accent-fire);
+}
+
+.project-card-link:hover .project-card::before {
+    transform: scaleX(1);
+}

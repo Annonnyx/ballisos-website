@@ -1,11 +1,11 @@
 // Firebase Configuration - REPLACE THESE VALUES with your own from Firebase Console
 const firebaseConfig = {
-    apiKey: "YOUR_API_KEY",
-    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-    projectId: "YOUR_PROJECT_ID",
-    storageBucket: "YOUR_PROJECT_ID.appspot.com",
-    messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-    appId: "YOUR_APP_ID"
+    apiKey: "AIzaSyBDrqiuKmxWzxRb6-dsqYTUxvDfX9MnBcM",
+    authDomain: "ballisos-website.firebaseapp.com",
+    projectId: "ballisos-website",
+    storageBucket: "ballisos-website.firebasestorage.app",
+    messagingSenderId: "908715272432",
+    appId: "1:908715272432:web:bab1d5bf94a40f0e2bba35   "
 };
 
 // Initialize Firebase

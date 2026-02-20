@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upcoming Projects - Ballisos Studio</title>
+    <meta name="description" content="Discover upcoming medieval fantasy games from Ballisos Studio. New projects coming soon!">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../medieval-magic.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=MedievalSharp&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .project-detail-hero {
+            min-height: 60vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--darker-bg) 0%, #2a1a1a 50%, var(--darker-bg) 100%);
+        }
+        
+        .project-hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(15,15,15,0.9), var(--darker-bg));
+        }
+        
+        .project-hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .project-badge {
+            display: inline-block;
+            background: var(--primary-color);
+            color: var(--darker-bg);
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .project-title {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            text-shadow: 0 0 30px var(--shadow-glow);
+            margin-bottom: 1rem;
+        }
+        
+        .project-tagline {
+            font-size: 1.3rem;
+            color: var(--text-gray);
+        }
+        
+        .back-btn {
+            position: fixed;
+            top: 100px;
+            left: 2rem;
+            z-index: 100;
+            background: var(--dark-bg);
+            border: 2px solid var(--border-color);
+            color: var(--text-light);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            border-color: var(--accent-fire);
+            color: var(--accent-fire);
+        }
+        
+        .upcoming-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .upcoming-card {
+            background: var(--dark-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .upcoming-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 107, 53, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .upcoming-card:hover::before {
+            left: 100%;
+        }
+        
+        .upcoming-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-fire);
+            box-shadow: 0 15px 40px var(--shadow-glow);
+        }
+        
+        .upcoming-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .upcoming-card h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .upcoming-card p {
+            color: var(--text-gray);
+            margin-bottom: 1.5rem;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .status-concept {
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--primary-color);
+        }
+        
+        .status-development {
+            background: rgba(255, 107, 53, 0.2);
+            color: var(--accent-fire);
+        }
+        
+        .status-planning {
+            background: rgba(139, 69, 19, 0.2);
+            color: #cd853f;
+        }
+        
+        .newsletter-section {
+            background: linear-gradient(135deg, rgba(255,107,53,0.1) 0%, rgba(212,175,55,0.1) 100%);
+            border-top: 2px solid var(--accent-fire);
+            border-bottom: 2px solid var(--accent-fire);
+        }
+    </style>
+</head>
+<body>
+    <!-- Back Button -->
+    <a href="../index.html#projects" class="back-btn">
+        <span>←</span> Back to Projects
+    </a>
+
+    <!-- Hero -->
+    <section class="project-detail-hero">
+        <div class="project-hero-overlay"></div>
+        <div class="hero-magic-bg"></div>
+        
+        <div class="project-hero-content">
+            <span class="project-badge">Coming Soon</span>
+            <h1 class="project-title">Upcoming Projects</h1>
+            <p class="project-tagline">Exciting new medieval fantasy games in development</p>
+        </div>
+    </section>
+
+    <!-- Projects List -->
+    <section class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">In Development</h2>
+                <div class="title-underline"></div>
+            </div>
+            
+            <div class="upcoming-grid">
+                <div class="upcoming-card">
+                    <div class="upcoming-icon">🏰</div>
+                    <h3>Castle Siege</h3>
+                    <p>A strategic medieval warfare game featuring epic castle sieges, resource management, and tactical combat.</p>
+                    <span class="status-badge status-concept">Concept Phase</span>
+                </div>
+                
+                <div class="upcoming-card">
+                    <div class="upcoming-icon">⚔️</div>
+                    <h3>Blade of Honor</h3>
+                    <p>A competitive multiplayer fighting game set in a medieval tournament. Master different weapons and fighting styles.</p>
+                    <span class="status-badge status-planning">Planning</span>
+                </div>
+                
+                <div class="upcoming-card">
+                    <div class="upcoming-icon">🐉</div>
+                    <h3>Dragon's Lair</h3>
+                    <p>An adventure puzzle game where you explore ancient dragon lairs, solve mysteries, and collect legendary artifacts.</p>
+                    <span class="status-badge status-development">Early Development</span>
+                </div>
+                
+                <div class="upcoming-card">
+                    <div class="upcoming-icon">🧙</div>
+                    <h3>Wizard's Tower</h3>
+                    <p>A magical tower defense game where you play as a powerful wizard defending your tower from mythical creatures.</p>
+                    <span class="status-badge status-concept">Concept Phase</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section" id="newsletter">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Stay Updated</h2>
+                <div class="title-underline"></div>
+            </div>
+            
+            <div style="max-width: 600px; margin: 0 auto; text-align: center;">
+                <p style="color: var(--text-gray); margin-bottom: 2rem;">
+                    Want to be the first to know when these projects are announced? 
+                    Subscribe to our newsletter and get exclusive updates!
+                </p>
+                
+                <form id="newsletterForm" style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+                    <input type="email" id="newsletterEmail" placeholder="Your email address" required
+                        style="flex: 1; min-width: 250px; padding: 1rem; border: 1px solid var(--border-color); 
+                               border-radius: 5px; background: var(--dark-bg); color: var(--text-light);">
+                    <button type="submit" class="preorder-btn">Subscribe</button>
+                </form>
+                
+                <p id="newsletterMessage" class="form-message"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Ballisos</h3>
+                    <p>A volunteer game development studio crafting medieval fantasy worlds.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../index.html#projects">Projects</a></li>
+                        <li><a href="../index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Ballisos Studio. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../medieval-magic.js"></script>
+    <script src="../firebase-database.js"></script>
+    <script>
+        // Newsletter form
+        document.getElementById('newsletterForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('newsletterEmail').value;
+            const messageEl = document.getElementById('newsletterMessage');
+            
+            // Initialize Firebase if available
+            if (typeof initFirebase === 'function') {
+                initFirebase();
+            }
+            
+            // Save to Firebase if available
+            if (typeof saveNewsletterSubscriber === 'function') {
+                await saveNewsletterSubscriber({
+                    name: 'Subscriber',
+                    email: email,
+                    preorder: false
+                });
+            }
+            
+            // Save to localStorage
+            const subscribers = JSON.parse(localStorage.getItem('newsletterSubscribers') || '[]');
+            subscribers.push({ email, date: new Date().toISOString() });
+            localStorage.setItem('newsletterSubscribers', JSON.stringify(subscribers));
+            
+            messageEl.textContent = 'Thank you for subscribing! You\'ll hear about our upcoming projects soon!';
+            messageEl.style.display = 'block';
+            messageEl.style.color = '#2ecc71';
+            
+            e.target.reset();
+            
+            setTimeout(() => {
+                messageEl.style.display = 'none';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

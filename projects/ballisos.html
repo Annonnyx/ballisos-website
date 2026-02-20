@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ballisos Game - Ballisos Studio</title>
+    <meta name="description" content="Ballisos - An expansive open-world medieval fantasy game where you play as a creature of fire. Pre-order now!">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../medieval-magic.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=MedievalSharp&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Project Detail Page Styles */
+        .project-detail-hero {
+            min-height: 70vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--darker-bg) 0%, #2a1a1a 50%, var(--darker-bg) 100%);
+        }
+        
+        .project-hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.4;
+        }
+        
+        .project-hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(15,15,15,0.8), var(--darker-bg));
+        }
+        
+        .project-hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .project-badge {
+            display: inline-block;
+            background: var(--accent-fire);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .project-title {
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            color: var(--primary-color);
+            text-shadow: 0 0 30px var(--shadow-glow);
+            margin-bottom: 1rem;
+        }
+        
+        .project-tagline {
+            font-size: 1.5rem;
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+        }
+        
+        .project-meta {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+        
+        .meta-item {
+            text-align: center;
+        }
+        
+        .meta-value {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: var(--accent-fire);
+            font-weight: 700;
+        }
+        
+        .meta-label {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Gallery Styles */
+        .project-gallery {
+            padding: 4rem 0;
+            background: var(--dark-bg);
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            cursor: pointer;
+            border: 2px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.02);
+            border-color: var(--accent-fire);
+            box-shadow: 0 10px 30px var(--shadow-glow);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        /* Features List */
+        .project-features {
+            padding: 4rem 0;
+            background: var(--darker-bg);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .feature-card {
+            background: var(--dark-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-fire);
+            box-shadow: 0 15px 40px var(--shadow-glow);
+        }
+        
+        .feature-icon-large {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            color: var(--primary-color);
+            font-family: 'Cinzel', serif;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Pre-order Section */
+        .preorder-section {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, rgba(255,107,53,0.1) 0%, rgba(212,175,55,0.1) 100%);
+            border-top: 2px solid var(--accent-fire);
+            border-bottom: 2px solid var(--accent-fire);
+        }
+        
+        .preorder-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .preorder-info h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .preorder-price {
+            font-size: 3rem;
+            color: var(--accent-fire);
+            font-weight: 700;
+            margin: 1.5rem 0;
+        }
+        
+        .preorder-price .original {
+            text-decoration: line-through;
+            color: var(--text-gray);
+            font-size: 1.5rem;
+            margin-right: 1rem;
+        }
+        
+        .preorder-benefits {
+            list-style: none;
+            margin: 2rem 0;
+        }
+        
+        .preorder-benefits li {
+            padding: 0.5rem 0;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .preorder-benefits li::before {
+            content: '✓';
+            color: var(--accent-fire);
+            font-weight: bold;
+        }
+        
+        .preorder-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-fire) 0%, var(--accent-fire-light) 100%);
+            color: white;
+            padding: 1.5rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px var(--shadow-glow);
+            text-decoration: none;
+        }
+        
+        .preorder-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px var(--shadow-glow);
+        }
+        
+        .preorder-form-container {
+            background: var(--dark-bg);
+            padding: 2.5rem;
+            border-radius: 15px;
+            border: 2px solid var(--border-color);
+        }
+        
+        .preorder-form-container h3 {
+            color: var(--primary-color);
+            font-family: 'Cinzel', serif;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .tier-selector {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .tier-option {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            background: var(--darker-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .tier-option:hover,
+        .tier-option.selected {
+            border-color: var(--accent-fire);
+            background: rgba(255,107,53,0.1);
+        }
+        
+        .tier-option input {
+            margin-right: 1rem;
+        }
+        
+        .tier-info {
+            flex: 1;
+        }
+        
+        .tier-name {
+            font-weight: 600;
+            color: var(--text-light);
+        }
+        
+        .tier-price {
+            color: var(--accent-fire);
+            font-weight: 700;
+        }
+        
+        /* Back Button */
+        .back-btn {
+            position: fixed;
+            top: 100px;
+            left: 2rem;
+            z-index: 100;
+            background: var(--dark-bg);
+            border: 2px solid var(--border-color);
+            color: var(--text-light);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            border-color: var(--accent-fire);
+            color: var(--accent-fire);
+        }
+        
+        /* Responsive */
+        @media (max-width: 968px) {
+            .project-title {
+                font-size: 2.5rem;
+            }
+            
+            .project-meta {
+                flex-wrap: wrap;
+                gap: 1.5rem;
+            }
+            
+            .preorder-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 9999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .lightbox.active {
+            display: flex;
+        }
+        
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        
+        /* Progress Bar */
+        .funding-progress {
+            background: var(--darker-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+        }
+        
+        .progress-bar {
+            height: 20px;
+            background: var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-fire), var(--primary-color));
+            border-radius: 10px;
+            transition: width 1s ease;
+            box-shadow: 0 0 20px var(--shadow-glow);
+        }
+        
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-gray);
+        }
+    </style>
+</head>
+<body>
+    <!-- Back Button -->
+    <a href="../index.html#projects" class="back-btn">
+        <span>←</span> Back to Projects
+    </a>
+
+    <!-- Project Hero -->
+    <section class="project-detail-hero">
+        <div class="project-hero-bg" style="background-image: url('../images/banner.jpg')"></div>
+        <div class="project-hero-overlay"></div>
+        <div class="hero-magic-bg"></div>
+        
+        <div class="project-hero-content">
+            <span class="project-badge">Main Project</span>
+            <h1 class="project-title">Ballisos</h1>
+            <p class="project-tagline">A World of Fire and Fantasy</p>
+            
+            <div class="project-meta">
+                <div class="meta-item">
+                    <div class="meta-value">In Development</div>
+                    <div class="meta-label">Status</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-value">Action RPG</div>
+                    <div class="meta-label">Genre</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-value">PC / Console</div>
+                    <div class="meta-label">Platform</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-value">2025</div>
+                    <div class="meta-label">Release</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Description -->
+    <section class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">About the Game</h2>
+                <div class="title-underline"></div>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <p class="lead">Step into an expansive open-world adventure set in a medieval realm where magic flows through every stone and tree.</p>
+                    <p>
+                        You are a creature of fire, born from the ancient flames that once shaped this world. 
+                        Explore vast landscapes, discover ancient secrets, and forge your destiny in a realm where 
+                        medieval life meets powerful magic.
+                    </p>
+                    <p>
+                        Featuring a dynamic combat system, deep character customization, and a living world 
+                        that reacts to your choices. Every decision you make shapes the world around you.
+                    </p>
+                </div>
+                
+                <div class="about-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Hours of Gameplay</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">100+</div>
+                        <div class="stat-label">Unique Quests</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">Open</div>
+                        <div class="stat-label">World</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="project-features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Key Features</h2>
+                <div class="title-underline"></div>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon-large">🗺️</div>
+                    <h3>Open World</h3>
+                    <p>Explore vast medieval landscapes filled with secrets and wonders</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-large">🔥</div>
+                    <h3>Fire Powers</h3>
+                    <p>Master ancient fire magic and unleash devastating abilities</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-large">⚔️</div>
+                    <h3>Epic Combat</h3>
+                    <p>Engage in thrilling real-time battles against mythical creatures</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-large">🏰</div>
+                    <h3>Medieval Setting</h3>
+                    <p>Immerse yourself in an authentic medieval fantasy world</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-large">🎭</div>
+                    <h3>Deep Story</h3>
+                    <p>Experience a narrative shaped by your choices</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-large">⚡</div>
+                    <h3>Magic System</h3>
+                    <p>Learn and combine powerful spells and abilities</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="project-gallery">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Screenshots</h2>
+                <div class="title-underline"></div>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="../images/banner.jpg" alt="Epic Landscapes">
+                    <div class="gallery-overlay">
+                        <p>Epic Landscapes</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="../images/banner.jpg" alt="Magical Combat">
+                    <div class="gallery-overlay">
+                        <p>Magical Combat</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="../images/banner.jpg" alt="Ancient Ruins">
+                    <div class="gallery-overlay">
+                        <p>Ancient Ruins</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="../images/banner.jpg" alt="Fire Creature">
+                    <div class="gallery-overlay">
+                        <p>The Fire Creature</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="../images/banner.jpg" alt="Medieval Village">
+                    <div class="gallery-overlay">
+                        <p>Medieval Village</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="../images/banner.jpg" alt="Boss Battle">
+                    <div class="gallery-overlay">
+                        <p>Boss Battle</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pre-order Section -->
+    <section class="preorder-section" id="preorder">
+        <div class="container">
+            <div class="preorder-content">
+                <div class="preorder-info">
+                    <h2>Pre-Order Now</h2>
+                    <p>
+                        Be among the first to experience Ballisos! Pre-order now and get exclusive access, 
+                        special rewards, and support our volunteer studio.
+                    </p>
+                    
+                    <div class="preorder-price">
+                        <span class="original">$39.99</span>
+                        $29.99
+                    </div>
+                    
+                    <ul class="preorder-benefits">
+                        <li>Early Access to the game</li>
+                        <li>Exclusive Fire Creature Skin</li>
+                        <li>Digital Artbook</li>
+                        <li>Soundtrack Download</li>
+                        <li>Name in Credits</li>
+                    </ul>
+                    
+                    <a href="#preorder-form" class="preorder-btn">Pre-Order Now</a>
+                </div>
+                
+                <div class="preorder-form-container" id="preorder-form">
+                    <h3>Choose Your Edition</h3>
+                    
+                    <div class="tier-selector">
+                        <label class="tier-option selected">
+                            <input type="radio" name="tier" value="standard" checked>
+                            <div class="tier-info">
+                                <div class="tier-name">Standard Edition</div>
+                                <div class="tier-price">$29.99</div>
+                            </div>
+                        </label>
+                        
+                        <label class="tier-option">
+                            <input type="radio" name="tier" value="deluxe">
+                            <div class="tier-info">
+                                <div class="tier-name">Deluxe Edition</div>
+                                <div class="tier-price">$49.99</div>
+                            </div>
+                        </label>
+                        
+                        <label class="tier-option">
+                            <input type="radio" name="tier" value="collector">
+                            <div class="tier-info">
+                                <div class="tier-name">Collector's Edition</div>
+                                <div class="tier-price">$89.99</div>
+                            </div>
+                        </label>
+                    </div>
+                    
+                    <form id="preorderForm">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="preorderName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="preorderEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Discord (optional)</label>
+                            <input type="text" id="preorderDiscord" placeholder="username#1234">
+                        </div>
+                        <button type="submit" class="preorder-btn" style="width: 100%;">
+                            Complete Pre-Order
+                        </button>
+                    </form>
+                    
+                    <div class="funding-progress">
+                        <p style="color: var(--text-gray); margin-bottom: 0.5rem;">
+                            <strong style="color: var(--accent-fire);">237</strong> people have pre-ordered
+                        </p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%;"></div>
+                        </div>
+                        <div class="progress-stats">
+                            <span>Goal: 365 pre-orders</span>
+                            <span>65% funded</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+        <img src="" alt="Full size" id="lightboxImage">
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Ballisos</h3>
+                    <p>A volunteer game development studio crafting medieval fantasy worlds.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../index.html#projects">Projects</a></li>
+                        <li><a href="../index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Ballisos Studio. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../medieval-magic.js"></script>
+    <script src="../firebase-database.js"></script>
+    <script>
+        // Gallery Lightbox
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const img = item.querySelector('img');
+                openLightbox(img.src);
+            });
+        });
+
+        function openLightbox(src) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImage = document.getElementById('lightboxImage');
+            lightboxImage.src = src;
+            lightbox.classList.add('active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        // Tier selection
+        document.querySelectorAll('.tier-option').forEach(option => {
+            option.addEventListener('click', () => {
+                document.querySelectorAll('.tier-option').forEach(o => o.classList.remove('selected'));
+                option.classList.add('selected');
+                option.querySelector('input').checked = true;
+            });
+        });
+
+        // Pre-order form
+        document.getElementById('preorderForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const tier = document.querySelector('input[name="tier"]:checked').value;
+            const name = document.getElementById('preorderName').value;
+            const email = document.getElementById('preorderEmail').value;
+            const discord = document.getElementById('preorderDiscord').value;
+            
+            // Initialize Firebase if available
+            if (typeof initFirebase === 'function') {
+                initFirebase();
+            }
+            
+            const preorder = {
+                project: 'Ballisos',
+                tier: tier,
+                name: name,
+                email: email,
+                discord: discord,
+                date: new Date().toISOString(),
+                status: 'pending_payment'
+            };
+            
+            // Save to Firebase if available
+            if (typeof saveNewsletterSubscriber === 'function') {
+                await saveNewsletterSubscriber({
+                    name: name,
+                    email: email,
+                    preorder: true,
+                    tier: tier,
+                    project: 'Ballisos'
+                });
+            }
+            
+            // Save to localStorage
+            const preorders = JSON.parse(localStorage.getItem('preorders') || '[]');
+            preorders.push(preorder);
+            localStorage.setItem('preorders', JSON.stringify(preorders));
+            
+            alert(`Thank you ${name}! Your pre-order for Ballisos (${tier} edition) has been registered. We will contact you at ${email} with payment instructions.`);
+            
+            e.target.reset();
+        });
+
+        // Close lightbox on background click
+        document.getElementById('lightbox').addEventListener('click', (e) => {
+            if (e.target.id === 'lightbox') {
+                closeLightbox();
+            }
+        });
+    </script>
+</body>
+</html>

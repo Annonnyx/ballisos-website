@@ -1,3 +1,12 @@
+// ===== Initialize Firebase =====
+document.addEventListener('DOMContentLoaded', () => {
+    // Initialize Firebase when DOM is ready
+    if (typeof initFirebase === 'function') {
+        initFirebase();
+        console.log('Firebase initialization attempted');
+    }
+});
+
 // ===== Language System =====
 let currentLanguage = localStorage.getItem('language') || 'en';
 
@@ -371,7 +380,8 @@ function loadProjects() {
             badge: 'Main Project',
             status: 'In Development',
             image: '',
-            isMain: true
+            isMain: true,
+            slug: 'ballisos'
         },
         {
             id: 2,
@@ -380,7 +390,8 @@ function loadProjects() {
             badge: 'Coming Soon',
             status: 'In Development',
             image: '',
-            isMain: false
+            isMain: false,
+            slug: 'upcoming'
         }
     ]));
 
@@ -388,24 +399,29 @@ function loadProjects() {
     if (!container) return;
 
     container.innerHTML = projects.map(project => `
-        <div class="project-card ${project.isMain ? 'main-project' : ''}" data-id="${project.id}">
-            ${project.image ? `
-                <div class="project-image">
-                    <img src="${project.image}" alt="${project.title}" onerror="this.parentElement.style.display='none';">
-                </div>
-            ` : ''}
-            <div class="project-card-content">
-                <div class="project-header">
-                    <h3>${project.title}</h3>
-                    <span class="project-badge">${project.badge}</span>
-                </div>
-                <p>${project.description}</p>
-                <div class="project-status">
-                    <span class="status-dot"></span>
-                    <span>${project.status}</span>
+        <a href="projects/${project.slug || 'project'}.html" class="project-card-link" style="text-decoration: none; color: inherit;">
+            <div class="project-card ${project.isMain ? 'main-project' : ''}" data-id="${project.id}">
+                ${project.image ? `
+                    <div class="project-image">
+                        <img src="${project.image}" alt="${project.title}" onerror="this.parentElement.style.display='none';">
+                    </div>
+                ` : ''}
+                <div class="project-card-content">
+                    <div class="project-header">
+                        <h3>${project.title}</h3>
+                        <span class="project-badge">${project.badge}</span>
+                    </div>
+                    <p>${project.description}</p>
+                    <div class="project-status">
+                        <span class="status-dot"></span>
+                        <span>${project.status}</span>
+                    </div>
+                    <div style="margin-top: 1rem; text-align: center; color: var(--accent-fire); font-size: 0.9rem; font-weight: 600;">
+                        Click to view details →
+                    </div>
                 </div>
             </div>
-        </div>
+        </a>
     `).join('');
 }
 
@@ -418,11 +434,10 @@ function loadAdminProjects() {
         <div class="admin-editor-item" data-id="${project.id}">
             <input type="text" value="${project.title || ''}" data-field="title" placeholder="Project Title">
             <textarea data-field="description" placeholder="Description">${project.description || ''}</textarea>
-            <input type="text" value="${project.badge || ''}" data-field="badge" placeholder="Badge">
-            <input type="text" value="${project.status || ''}" data-field="status" placeholder="Status">
-            <label style="display: block; margin: 0.5rem 0; color: var(--text-light);">
-                <input type="text" value="${project.image || ''}" data-field="image" placeholder="Image URL (optional)" style="width: 100%; padding: 0.5rem; margin-top: 0.5rem; background: var(--darker-bg); border: 1px solid var(--border-color); border-radius: 5px; color: var(--text-light); font-family: 'Raleway', sans-serif;">
-            </label>
+            <input type="text" value="${project.badge || ''}" data-field="badge" placeholder="Badge (e.g., Main Project)">
+            <input type="text" value="${project.status || ''}" data-field="status" placeholder="Status (e.g., In Development)">
+            <input type="text" value="${project.slug || ''}" data-field="slug" placeholder="URL Slug (e.g., ballisos) - used for project page link" style="width: 100%; padding: 0.5rem; margin-bottom: 0.5rem; background: var(--darker-bg); border: 1px solid var(--border-color); border-radius: 5px; color: var(--text-light);">
+            <input type="text" value="${project.image || ''}" data-field="image" placeholder="Image URL (optional)" style="width: 100%; padding: 0.5rem; margin-bottom: 0.5rem; background: var(--darker-bg); border: 1px solid var(--border-color); border-radius: 5px; color: var(--text-light); font-family: 'Raleway', sans-serif;">
             ${project.image ? `
                 <div style="margin: 0.5rem 0; max-width: 200px; border-radius: 5px; overflow: hidden; border: 1px solid var(--border-color);">
                     <img src="${project.image}" alt="Preview" style="width: 100%; height: auto; display: block;" onerror="this.parentElement.style.display='none';">
@@ -567,6 +582,7 @@ function saveAdminChanges() {
         description: item.querySelector('[data-field="description"]').value,
         badge: item.querySelector('[data-field="badge"]').value,
         status: item.querySelector('[data-field="status"]').value,
+        slug: item.querySelector('[data-field="slug"]') ? item.querySelector('[data-field="slug"]').value : '',
         image: item.querySelector('[data-field="image"]') ? item.querySelector('[data-field="image"]').value : '',
         isMain: item.querySelector('[data-field="isMain"]').checked
     }));
@@ -849,6 +865,17 @@ if (newsletterForm) {
         setFormLoading('newsletterForm', true);
 
         try {
+            // Save to Firebase Database first
+            const dbSaved = await saveNewsletterSubscriber({
+                name: name,
+                email: email,
+                preorder: preorder
+            });
+            
+            if (!dbSaved) {
+                console.warn('Failed to save to database, trying local backup...');
+            }
+            
             // Save to EmailJS
             await emailjs.send('service_gbb212e', 'template_h7ir5gn', {
                 to_email: 'ballisos.contact@gmail.com',
@@ -860,45 +887,17 @@ if (newsletterForm) {
                 reply_to: email
             });
             
-            // Save to Google Sheets
-            try {
-                const response = await fetch('https://script.google.com/macros/s/AKfycbzxBg2ENWnQk5NRSdl6609pQj9lhscQhvzGhSnu4GjHiOVs_K1smD7tmdjq5YGey2stkw/exec', {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({
-                        email: email,
-                        name: name,
-                        preorder: preorder,
-                        timestamp: new Date().toISOString()
-                    })
-                });
-                
-                // Even in no-cors mode, we can't read the response, but we know the request was sent
-                console.log('Subscriber data sent to Google Sheets');
-                
-                // Save to localStorage as backup
-                const subscribers = JSON.parse(localStorage.getItem('newsletterSubscribers') || '[]');
-                subscribers.push({ email, name, preorder, date: new Date().toISOString() });
-                localStorage.setItem('newsletterSubscribers', JSON.stringify(subscribers));
-                
-                showMessage('newsletterMessage', 'Thank you for subscribing! You\'ll hear from us soon!');
-                newsletterForm.reset();
-            } catch (error) {
-                console.error('Error saving to Google Sheets:', error);
-                // Still save to localStorage even if Google Sheets fails
-                const subscribers = JSON.parse(localStorage.getItem('newsletterSubscribers') || '[]');
-                subscribers.push({ email, name, preorder, date: new Date().toISOString() });
-                localStorage.setItem('newsletterSubscribers', JSON.stringify(subscribers));
-                
-                showMessage('newsletterMessage', 'Thank you for subscribing! You\'ll hear from us soon! (Note: Your subscription was saved locally)');
-                newsletterForm.reset();
-            }
+            showMessage('newsletterMessage', 'Thank you for subscribing! You\'ll hear from us soon!');
+            newsletterForm.reset();
         } catch (error) {
             console.error('Error sending newsletter subscription:', error);
-            showMessage('newsletterMessage', 'Failed to subscribe. Please try again later.', true);
+            // Still show success if database saved
+            if (dbSaved) {
+                showMessage('newsletterMessage', 'Thank you for subscribing! You\'ll hear from us soon!');
+                newsletterForm.reset();
+            } else {
+                showMessage('newsletterMessage', 'Failed to subscribe. Please try again later.', true);
+            }
         } finally {
             setFormLoading('newsletterForm', false);
         }
@@ -946,51 +945,50 @@ if (contactForm) {
         setFormLoading('contactForm', true);
         
         try {
-            console.log('Attempting to send contact form data...');
-            console.log('EmailJS Service ID:', 'service_gbb212e');
-            console.log('Template ID:', 'template_xyx8ktk');
-            console.log('Form data:', { name, email, subject, message });
+            // Save to Firebase Database first
+            const dbSaved = await saveContactSubmission({
+                name: name,
+                email: email,
+                subject: subject,
+                message: message
+            });
+            
+            if (!dbSaved) {
+                console.warn('Failed to save contact to database');
+            }
             
             const templateParams = {
                 to_email: 'ballisos.contact@gmail.com',
-                name: name,  // Changed from from_name to name to match template
-                email: email,  // Added email as a separate variable
+                name: name,
+                email: email,
                 subject: `Contact Form: ${subject}`,
                 message: message,
-                time: new Date().toLocaleString(),  // Added time variable
+                time: new Date().toLocaleString(),
                 reply_to: email
             };
-            console.log('Sending with params:', templateParams);
             
             // Save to EmailJS
             const response = await emailjs.send(
                 'service_gbb212e',
-                'template_hh1q4da',  // Updated template ID
+                'template_hh1q4da',
                 templateParams
             );
             
-            console.log('EmailJS response:', response);
-            
             if (response.status === 200) {
-                // Save to localStorage as backup
-                const contacts = JSON.parse(localStorage.getItem('contacts') || '[]');
-                contacts.push({ name, email, subject, message, date: new Date().toISOString() });
-                localStorage.setItem('contacts', JSON.stringify(contacts));
-                
                 showMessage('contactMessage', 'Thank you for your message! We\'ll get back to you soon.');
                 contactForm.reset();
             } else {
                 throw new Error(`Unexpected response status: ${response.status}`);
             }
         } catch (error) {
-            console.error('Error details:', {
-                name: error.name,
-                message: error.message,
-                status: error.status,
-                text: error.text,
-                stack: error.stack
-            });
-            showMessage('contactMessage', 'Failed to send message. Please try again later or contact us directly at ballisos.contact@gmail.com', true);
+            console.error('Error details:', error);
+            // Still show success if database saved
+            if (typeof dbSaved !== 'undefined' && dbSaved) {
+                showMessage('contactMessage', 'Thank you for your message! We\'ll get back to you soon.');
+                contactForm.reset();
+            } else {
+                showMessage('contactMessage', 'Failed to send message. Please try again later or contact us directly at ballisos.contact@gmail.com', true);
+            }
         } finally {
             setFormLoading('contactForm', false);
         }
@@ -1040,6 +1038,20 @@ if (joinForm) {
         setFormLoading('joinForm', true);
         
         try {
+            // Save to Firebase Database first
+            const dbSaved = await saveJoinApplication({
+                name: name,
+                email: email,
+                discord: discord,
+                role: role,
+                experience: experience,
+                motivation: motivation
+            });
+            
+            if (!dbSaved) {
+                console.warn('Failed to save application to database');
+            }
+            
             // Save to EmailJS
             await emailjs.send('service_gbb212e', 'YOUR_JOIN_TEMPLATE_ID', {
                 to_email: 'ballisos.contact@gmail.com',
@@ -1053,16 +1065,17 @@ if (joinForm) {
                 reply_to: email
             });
             
-            // Save to localStorage as backup
-            const applications = JSON.parse(localStorage.getItem('applications') || '[]');
-            applications.push({ name, email, discord, role, experience, motivation, date: new Date().toISOString() });
-            localStorage.setItem('applications', JSON.stringify(applications));
-            
             showMessage('joinMessage', 'Thank you for your application! We\'ll review it and get back to you soon.');
             joinForm.reset();
         } catch (error) {
             console.error('Error sending application:', error);
-            showMessage('joinMessage', 'Failed to submit application. Please try again later.', true);
+            // Still show success if database saved
+            if (typeof dbSaved !== 'undefined' && dbSaved) {
+                showMessage('joinMessage', 'Thank you for your application! We\'ll review it and get back to you soon.');
+                joinForm.reset();
+            } else {
+                showMessage('joinMessage', 'Failed to submit application. Please try again later.', true);
+            }
         } finally {
             setFormLoading('joinForm', false);
         }
